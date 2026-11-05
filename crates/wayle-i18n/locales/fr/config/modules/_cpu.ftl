@@ -11,6 +11,9 @@ settings-modules-cpu-temp-sensor = Capteur de température
 settings-modules-cpu-format = Format d'affichage
     .description = Chaîne de format avec espaces réservés : {"{{ percent }}"}, {"{{ freq_ghz }}"}, {"{{ avg_freq_ghz }}"}, {"{{ max_freq_ghz }}"}, {"{{ temp_c }}"}, {"{{ temp_f }}"}
 
+settings-modules-cpu-zero-pad = Zéro initial
+    .description = Afficher un zéro initial devant les valeurs numériques (ex. : 07 %)
+
 settings-modules-cpu-icon-name = Nom de l'icône
     .description = Nom d'icône symbolique
 

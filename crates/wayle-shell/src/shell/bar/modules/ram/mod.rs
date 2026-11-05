@@ -48,8 +48,11 @@ impl Component for RamModule {
         let config = init.config.config();
         let ram_config = &config.modules.ram;
 
-        let initial_label =
-            helpers::format_label(&ram_config.format.get(), &init.sysinfo.memory.get());
+        let initial_label = helpers::format_label(
+            &ram_config.format.get(),
+            ram_config.zero_pad.get(),
+            &init.sysinfo.memory.get(),
+        );
 
         let bar_button = BarButton::builder()
             .launch(BarButtonInit {

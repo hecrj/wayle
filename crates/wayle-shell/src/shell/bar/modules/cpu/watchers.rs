@@ -13,6 +13,7 @@ pub(super) fn spawn_watchers(
     sysinfo: &Arc<SysinfoService>,
 ) {
     let format = config.format.clone();
+    let zero_pad = config.zero_pad.clone();
     let thresholds = config.thresholds.clone();
 
     let sysinfo_cpu = sysinfo.clone();
@@ -27,7 +28,7 @@ pub(super) fn spawn_watchers(
 
     watch!(sender, [sysinfo.cpu.watch()], |out| {
         let cpu = sysinfo_cpu.cpu.get();
-        let label = format_label(&format.get(), &cpu);
+        let label = format_label(&format.get(), zero_pad.get(), &cpu);
         let _ = out.send(CpuCmd::UpdateLabel(label));
 
         let colors = evaluate_thresholds(cpu.usage_percent as f64, &thresholds.get());
@@ -35,10 +36,20 @@ pub(super) fn spawn_watchers(
     });
 
     let format_watch = config.format.clone();
+    let zero_pad_format = config.zero_pad.clone();
     let sysinfo_format = sysinfo.clone();
     watch!(sender, [format_watch.watch()], |out| {
         let cpu = sysinfo_format.cpu.get();
-        let label = format_label(&format_watch.get(), &cpu);
+        let label = format_label(&format_watch.get(), zero_pad_format.get(), &cpu);
+        let _ = out.send(CpuCmd::UpdateLabel(label));
+    });
+
+    let zero_pad_watch = config.zero_pad.clone();
+    let format_pad = config.format.clone();
+    let sysinfo_pad = sysinfo.clone();
+    watch!(sender, [zero_pad_watch.watch()], |out| {
+        let cpu = sysinfo_pad.cpu.get();
+        let label = format_label(&format_pad.get(), zero_pad_watch.get(), &cpu);
         let _ = out.send(CpuCmd::UpdateLabel(label));
     });
 

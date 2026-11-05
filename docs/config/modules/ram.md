@@ -23,6 +23,7 @@ right = ["ram"]
 |---|---|---|---|
 | `poll-interval-ms` | u64 | `5000` | Polling interval in milliseconds. |
 | `format` | string | `"{{ percent }}%"` | Format string for the label. |
+| `zero-pad` | bool | `true` | Zero-pad numeric label values to two digits. |
 | `icon-name` | string | `"ld-memory-stick-symbolic"` | Icon name. |
 | `border-show` | bool | `false` | Display border around button. |
 | `icon-show` | bool | `true` | Display module icon. |
@@ -56,6 +57,15 @@ Faster polling increases CPU usage.
 - `"{{ percent }}%"` - "45%"
 - `"{{ used_gib }}/{{ total_gib }} GiB"` - "7.2/16.0 GiB"
 - `"{{ percent }}% (Swap: {{ swap_percent }}%)"` - "45% (Swap: 12%)"
+
+:::
+
+::: details More about `zero-pad`
+
+When true, values below 10 get a leading zero (e.g., `07%`). When
+false, they render without padding (e.g., `7%`).
+
+Applies to `{{ percent }}` and `{{ swap_percent }}`.
 
 :::
 
@@ -106,6 +116,7 @@ label-color = "status-error"
 [modules.ram]
 poll-interval-ms = 5000
 format = "{{ percent }}%"
+zero-pad = true
 icon-name = "ld-memory-stick-symbolic"
 border-show = false
 border-color = "green"

@@ -41,6 +41,16 @@ pub struct RamConfig {
     #[default(String::from("{{ percent }}%"))]
     pub format: ConfigProperty<String>,
 
+    /// Zero-pad numeric label values to two digits.
+    ///
+    /// When true, values below 10 get a leading zero (e.g., `07%`). When
+    /// false, they render without padding (e.g., `7%`).
+    ///
+    /// Applies to `{{ percent }}` and `{{ swap_percent }}`.
+    #[serde(rename = "zero-pad")]
+    #[default(true)]
+    pub zero_pad: ConfigProperty<bool>,
+
     /// Icon name.
     #[serde(rename = "icon-name")]
     #[default(String::from("ld-memory-stick-symbolic"))]

@@ -24,6 +24,7 @@ right = ["cpu"]
 | `poll-interval-ms` | u64 | `2000` | Polling interval in milliseconds. |
 | `temp-sensor` | string | `"auto"` | Temperature sensor label. |
 | `format` | string | `"{{ percent }}%"` | Format string for the label. |
+| `zero-pad` | bool | `true` | Zero-pad numeric label values to two digits. |
 | `icon-name` | string | `"ld-cpu-symbolic"` | Icon name. |
 | `border-show` | bool | `false` | Display border around button. |
 | `icon-show` | bool | `true` | Display module icon. |
@@ -62,6 +63,15 @@ Run `sensors` to see available labels.
 - `"{{ percent }}%"` - "45%"
 - `"{{ percent }}% @ {{ freq_ghz }}GHz"` - "45% @ 3.2GHz"
 - `"{{ percent }}% {{ temp_c }}C"` - "45% 62C"
+
+:::
+
+::: details More about `zero-pad`
+
+When true, values below 10 get a leading zero (e.g., `07%`, `08°C`).
+When false, they render without padding (e.g., `7%`, `8°C`).
+
+Applies to `{{ percent }}`, `{{ temp_c }}`, and `{{ temp_f }}`.
 
 :::
 
@@ -113,6 +123,7 @@ label-color = "status-error"
 poll-interval-ms = 2000
 temp-sensor = "auto"
 format = "{{ percent }}%"
+zero-pad = true
 icon-name = "ld-cpu-symbolic"
 border-show = false
 border-color = "blue"

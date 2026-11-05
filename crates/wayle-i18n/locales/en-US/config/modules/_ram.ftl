@@ -8,6 +8,9 @@ settings-modules-ram-poll-interval-ms = Poll Interval
 settings-modules-ram-format = Display Format
     .description = Format string with placeholders: {"{{ percent }}"}, {"{{ used_gib }}"}, {"{{ total_gib }}"}, {"{{ available_gib }}"}, {"{{ swap_percent }}"}, {"{{ swap_used_gib }}"}, {"{{ swap_total_gib }}"}
 
+settings-modules-ram-zero-pad = Zero Pad
+    .description = Pad numeric values with a leading zero (e.g., 07%)
+
 settings-modules-ram-icon-name = Icon Name
     .description = Symbolic icon name
 

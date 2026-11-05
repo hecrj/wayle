@@ -8,6 +8,9 @@ settings-modules-ram-poll-interval-ms = Intervalle d'interrogation
 settings-modules-ram-format = Format d'affichage
     .description = Chaîne de format avec espaces réservés : {"{{ percent }}"}, {"{{ used_gib }}"}, {"{{ total_gib }}"}, {"{{ available_gib }}"}, {"{{ swap_percent }}"}, {"{{ swap_used_gib }}"}, {"{{ swap_total_gib }}"}
 
+settings-modules-ram-zero-pad = Zéro initial
+    .description = Afficher un zéro initial devant les valeurs numériques (ex. : 07 %)
+
 settings-modules-ram-icon-name = Nom de l'icône
     .description = Nom d'icône symbolique
 

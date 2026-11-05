@@ -47,6 +47,16 @@ pub struct CpuConfig {
     #[default(String::from("{{ percent }}%"))]
     pub format: ConfigProperty<String>,
 
+    /// Zero-pad numeric label values to two digits.
+    ///
+    /// When true, values below 10 get a leading zero (e.g., `07%`, `08°C`).
+    /// When false, they render without padding (e.g., `7%`, `8°C`).
+    ///
+    /// Applies to `{{ percent }}`, `{{ temp_c }}`, and `{{ temp_f }}`.
+    #[serde(rename = "zero-pad")]
+    #[default(true)]
+    pub zero_pad: ConfigProperty<bool>,
+
     /// Icon name.
     #[serde(rename = "icon-name")]
     #[default(String::from("ld-cpu-symbolic"))]

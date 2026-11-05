@@ -13,6 +13,7 @@ pub(super) fn spawn_watchers(
     sysinfo: &Arc<SysinfoService>,
 ) {
     let format = config.format.clone();
+    let zero_pad = config.zero_pad.clone();
     let thresholds = config.thresholds.clone();
 
     let sysinfo_memory = sysinfo.clone();
@@ -28,7 +29,7 @@ pub(super) fn spawn_watchers(
 
     watch!(sender, [sysinfo.memory.watch()], |out| {
         let mem = sysinfo_memory.memory.get();
-        let label = format_label(&format.get(), &mem);
+        let label = format_label(&format.get(), zero_pad.get(), &mem);
         let _ = out.send(RamCmd::UpdateLabel(label));
 
         let colors = evaluate_thresholds(mem.usage_percent as f64, &thresholds.get());
@@ -36,9 +37,19 @@ pub(super) fn spawn_watchers(
     });
 
     let format_watch = config.format.clone();
+    let zero_pad_format = config.zero_pad.clone();
     watch!(sender, [format_watch.watch()], |out| {
         let mem = sysinfo_format.memory.get();
-        let label = format_label(&format_watch.get(), &mem);
+        let label = format_label(&format_watch.get(), zero_pad_format.get(), &mem);
+        let _ = out.send(RamCmd::UpdateLabel(label));
+    });
+
+    let zero_pad_watch = config.zero_pad.clone();
+    let format_pad = config.format.clone();
+    let sysinfo_pad = sysinfo.clone();
+    watch!(sender, [zero_pad_watch.watch()], |out| {
+        let mem = sysinfo_pad.memory.get();
+        let label = format_label(&format_pad.get(), zero_pad_watch.get(), &mem);
         let _ = out.send(RamCmd::UpdateLabel(label));
     });
 

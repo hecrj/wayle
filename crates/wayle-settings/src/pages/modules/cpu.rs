@@ -3,7 +3,7 @@
 use wayle_config::Config;
 
 use crate::{
-    editors::{number::number_u64, text::text, toml_editor::toml_editor},
+    editors::{number::number_u64, text::text, toggle::toggle, toml_editor::toml_editor},
     pages::{
         nav::LeafEntry,
         sections::bar_button::{
@@ -46,6 +46,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                         number_u64(&module.poll_interval_ms),
                         text(&module.temp_sensor),
                         text(&module.format),
+                        toggle(&module.zero_pad),
                         text(&module.icon_name),
                         toml_editor(&module.thresholds, "thresholds", &config.styling.palette.bg),
                     ],

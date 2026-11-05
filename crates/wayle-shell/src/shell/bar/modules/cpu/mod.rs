@@ -48,8 +48,11 @@ impl Component for CpuModule {
         let config = init.config.config();
         let cpu_config = &config.modules.cpu;
 
-        let initial_label =
-            helpers::format_label(&cpu_config.format.get(), &init.sysinfo.cpu.get());
+        let initial_label = helpers::format_label(
+            &cpu_config.format.get(),
+            cpu_config.zero_pad.get(),
+            &init.sysinfo.cpu.get(),
+        );
 
         let bar_button = BarButton::builder()
             .launch(BarButtonInit {
