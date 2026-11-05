@@ -11,6 +11,9 @@ settings-modules-netstat-interface = Interface
 settings-modules-netstat-format = Format d'affichage
     .description = Chaîne de format avec espaces réservés : {"{{ down_kib }}"}, {"{{ down_mib }}"}, {"{{ down_gib }}"}, {"{{ down_auto }}"}, {"{{ up_kib }}"}, {"{{ up_mib }}"}, {"{{ up_gib }}"}, {"{{ up_auto }}"}, {"{{ interface }}"}
 
+settings-modules-netstat-compact-units = Unités compactes
+    .description = Supprimer l'espace entre la valeur et l'unité des valeurs auto (ex. : 1.5MiB)
+
 settings-modules-netstat-icon-name = Nom de l'icône
     .description = Nom d'icône symbolique
 

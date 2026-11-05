@@ -24,6 +24,7 @@ right = ["netstat"]
 | `poll-interval-ms` | u64 | `2000` | Polling interval in milliseconds. |
 | `interface` | string | `"auto"` | Network interface to monitor. |
 | `format` | string | `"{{ down_auto }} {{ up_auto }}"` | Format string for the label. |
+| `compact-units` | bool | `false` | Remove the space between value and unit in auto placeholders. |
 | `icon-name` | string | `"ld-activity-symbolic"` | Icon name. |
 | `border-show` | bool | `false` | Display border around button. |
 | `icon-show` | bool | `true` | Display module icon. |
@@ -71,6 +72,18 @@ interface name like `"eth0"` or `"wlan0"`.
 
 :::
 
+::: details More about `compact-units`
+
+When true, `{{ down_auto }}` and `{{ up_auto }}` join the value and
+unit (e.g., `1.5MiB`). When false (default), a space separates them
+(e.g., `1.5 MiB`).
+
+Only affects the auto placeholders; the fixed-unit placeholders
+(`*_kib`, `*_mib`, `*_gib`) render plain numbers, so spacing around
+them is controlled by the `format` string.
+
+:::
+
 ## Colors
 
 | Field | Type | Default | Description |
@@ -98,6 +111,7 @@ interface name like `"eth0"` or `"wlan0"`.
 poll-interval-ms = 2000
 interface = "auto"
 format = "{{ down_auto }} {{ up_auto }}"
+compact-units = false
 icon-name = "ld-activity-symbolic"
 border-show = false
 border-color = "red"

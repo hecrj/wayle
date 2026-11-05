@@ -51,7 +51,13 @@ impl Component for NetstatModule {
         let interface_config = netstat_config.interface.get();
 
         let initial_label = helpers::select_interface(&networks, &interface_config)
-            .map(|n| helpers::format_label(&netstat_config.format.get(), n))
+            .map(|n| {
+                helpers::format_label(
+                    &netstat_config.format.get(),
+                    netstat_config.compact_units.get(),
+                    n,
+                )
+            })
             .unwrap_or_else(|| String::from("--"));
 
         let bar_button = BarButton::builder()

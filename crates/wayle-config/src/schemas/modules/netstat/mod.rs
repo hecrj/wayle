@@ -54,6 +54,19 @@ pub struct NetstatConfig {
     #[default(String::from("{{ down_auto }} {{ up_auto }}"))]
     pub format: ConfigProperty<String>,
 
+    /// Remove the space between value and unit in auto placeholders.
+    ///
+    /// When true, `{{ down_auto }}` and `{{ up_auto }}` join the value and
+    /// unit (e.g., `1.5MiB`). When false (default), a space separates them
+    /// (e.g., `1.5 MiB`).
+    ///
+    /// Only affects the auto placeholders; the fixed-unit placeholders
+    /// (`*_kib`, `*_mib`, `*_gib`) render plain numbers, so spacing around
+    /// them is controlled by the `format` string.
+    #[serde(rename = "compact-units")]
+    #[default(false)]
+    pub compact_units: ConfigProperty<bool>,
+
     /// Icon name.
     #[serde(rename = "icon-name")]
     #[default(String::from("ld-activity-symbolic"))]
