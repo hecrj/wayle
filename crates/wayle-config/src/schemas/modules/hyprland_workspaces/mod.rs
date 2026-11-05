@@ -312,6 +312,14 @@ pub struct HyprlandWorkspacesConfig {
     #[default(Spacing::new(0.5))]
     pub workspace_padding: ConfigProperty<Spacing>,
 
+    /// Spacing between the workspace identity and the app icons.
+    ///
+    /// Rem-based gap rendered in addition to the `divider` text. With
+    /// `divider = ""`, this is the only spacing between the two.
+    #[serde(rename = "label-icon-gap")]
+    #[default(Spacing::new(0.0))]
+    pub label_icon_gap: ConfigProperty<Spacing>,
+
     /// Scale multiplier for workspace icons.
     ///
     /// Applies to workspace identity icons and custom icons from `workspace-map`.

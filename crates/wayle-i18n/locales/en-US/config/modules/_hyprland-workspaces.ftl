@@ -47,6 +47,9 @@ settings-modules-hyprland-workspaces-icon-gap = Icon Gap
 settings-modules-hyprland-workspaces-workspace-padding = Workspace Padding
     .description = Padding along bar direction (rem)
 
+settings-modules-hyprland-workspaces-label-icon-gap = Label Icon Gap
+    .description = Spacing between the workspace label and app icons (rem)
+
 settings-modules-hyprland-workspaces-icon-size = Icon Size
     .description = Scale multiplier for workspace icons (0.25-3.0)
 

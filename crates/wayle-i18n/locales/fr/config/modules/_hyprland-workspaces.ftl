@@ -47,6 +47,9 @@ settings-modules-hyprland-workspaces-icon-gap = Écart entre icônes
 settings-modules-hyprland-workspaces-workspace-padding = Marge intérieure de l'espace de travail
     .description = Marge intérieure dans la direction de la barre (rem)
 
+settings-modules-hyprland-workspaces-label-icon-gap = Écart libellé-icônes
+    .description = Espacement entre le libellé et les icônes d'applications (rem)
+
 settings-modules-hyprland-workspaces-icon-size = Taille des icônes
     .description = Multiplicateur d'échelle pour les icônes d'espaces de travail (0.25-3.0)
 

@@ -66,6 +66,7 @@ pub(crate) struct WorkspaceButtonInit {
     pub show_empty_icon: bool,
     pub empty_icon: String,
     pub icon_gap_px: i32,
+    pub label_icon_gap_px: i32,
 }
 
 pub(super) struct AppIcon {
@@ -100,6 +101,7 @@ pub(crate) struct WorkspaceButton {
     pub(super) icons_present: bool,
     pub(super) empty_icon: String,
     pub(super) icon_gap_px: i32,
+    pub(super) label_icon_gap_px: i32,
 }
 
 #[derive(Debug)]
@@ -144,6 +146,8 @@ impl FactoryComponent for WorkspaceButton {
                 add_css_class: "workspace-content",
                 #[watch]
                 set_orientation: self.orientation(),
+                #[watch]
+                set_spacing: self.label_icon_gap_px,
                 #[watch]
                 set_halign: self.content_halign(),
                 #[watch]
@@ -222,6 +226,7 @@ impl FactoryComponent for WorkspaceButton {
             icons_present,
             empty_icon: init.empty_icon,
             icon_gap_px: init.icon_gap_px,
+            label_icon_gap_px: init.label_icon_gap_px,
         }
     }
 
@@ -312,6 +317,7 @@ pub(crate) fn build_button_init(
     };
 
     let icon_gap_px = (config.icon_gap.get().value() * 16.0).round() as i32;
+    let label_icon_gap_px = (config.label_icon_gap.get().value() * 16.0).round() as i32;
 
     WorkspaceButtonInit {
         id: ctx.id,
@@ -338,5 +344,6 @@ pub(crate) fn build_button_init(
         show_empty_icon: config.app_icons_empty_show.get(),
         empty_icon: config.app_icons_empty.get(),
         icon_gap_px,
+        label_icon_gap_px,
     }
 }

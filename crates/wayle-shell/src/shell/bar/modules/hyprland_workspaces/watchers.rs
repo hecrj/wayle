@@ -168,6 +168,7 @@ fn spawn_config_watchers(
     let icon_size = config.icon_size.clone();
     let label_size = config.label_size.clone();
     let workspace_padding = config.workspace_padding.clone();
+    let label_icon_gap = config.label_icon_gap.clone();
     let workspace_ignore = config.workspace_ignore.clone();
     let active_indicator = config.active_indicator.clone();
     let active_color = config.active_color.clone();
@@ -202,6 +203,7 @@ fn spawn_config_watchers(
             icon_size.watch(),
             label_size.watch(),
             workspace_padding.watch(),
+            label_icon_gap.watch(),
             workspace_ignore.watch(),
             active_indicator.watch(),
             active_color.watch(),

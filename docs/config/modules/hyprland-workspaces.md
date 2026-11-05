@@ -37,6 +37,7 @@ right = ["hyprland-workspaces"]
 | `app-icons-empty` | string | `"tb-minus-symbolic"` | Icon shown for empty workspaces when `app-icons-show` is enabled. |
 | `icon-gap` | [`Spacing`](/config/types#spacing) | `0.3` | Gap between app icons within a workspace button. |
 | `workspace-padding` | [`Spacing`](/config/types#spacing) | `0.5` | Padding for workspace content along the bar direction. |
+| `label-icon-gap` | [`Spacing`](/config/types#spacing) | `0` | Spacing between the workspace identity and the app icons. |
 | `icon-size` | [`ScaleFactor`](/config/types#scale-factor) | `1` | Scale multiplier for workspace icons. |
 | `label-size` | [`ScaleFactor`](/config/types#scale-factor) | `1` | Scale multiplier for workspace labels and dividers. |
 | `workspace-ignore` | array of string | `[]` | Workspaces to hide from the display. |
@@ -159,6 +160,13 @@ For vertical bars, controls vertical (top/bottom) padding.
 
 :::
 
+::: details More about `label-icon-gap`
+
+Rem-based gap rendered in addition to the `divider` text. With
+`divider = ""`, this is the only spacing between the two.
+
+:::
+
 ::: details More about `icon-size`
 
 Applies to workspace identity icons and custom icons from `workspace-map`.
@@ -260,6 +268,7 @@ app-icons-empty-show = true
 app-icons-empty = "tb-minus-symbolic"
 icon-gap = 0.30000001192092896
 workspace-padding = 0.5
+label-icon-gap = 0.0
 icon-size = 1.0
 label-size = 1.0
 workspace-ignore = []

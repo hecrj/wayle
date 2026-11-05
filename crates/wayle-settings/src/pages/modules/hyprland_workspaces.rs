@@ -59,6 +59,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                     items: vec![
                         spacing(&module.icon_gap),
                         spacing(&module.workspace_padding),
+                        spacing(&module.label_icon_gap),
                         scale(&module.icon_size),
                         scale(&module.label_size),
                     ],
