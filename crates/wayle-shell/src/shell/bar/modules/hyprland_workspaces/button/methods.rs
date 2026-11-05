@@ -98,7 +98,18 @@ impl WorkspaceButton {
     }
 
     pub(super) fn show_divider(&self) -> bool {
-        should_show_divider(self.show_app_icons, &self.divider, self.display_mode)
+        should_show_divider(
+            self.show_app_icons,
+            self.icons_present,
+            &self.divider,
+            self.display_mode,
+        )
+    }
+
+    /// Whether the app icon area renders anything: resolved app icons, or the
+    /// empty placeholder when it is enabled.
+    pub(super) fn show_icon_area(&self) -> bool {
+        self.show_app_icons && self.icons_present
     }
 
     fn label_text(&self) -> String {
@@ -146,12 +157,14 @@ impl WorkspaceButton {
         urgent_addresses: &HashSet<Address>,
     ) {
         if self.app_icon_inits.is_empty() {
-            let image = gtk::Image::builder()
-                .icon_name(&self.empty_icon)
-                .css_classes([WORKSPACE_ICON_CSS, WORKSPACE_ICON_EMPTY_CSS])
-                .valign(gtk::Align::Center)
-                .build();
-            container.append(&image);
+            if self.show_empty_icon {
+                let image = gtk::Image::builder()
+                    .icon_name(&self.empty_icon)
+                    .css_classes([WORKSPACE_ICON_CSS, WORKSPACE_ICON_EMPTY_CSS])
+                    .valign(gtk::Align::Center)
+                    .build();
+                container.append(&image);
+            }
             return;
         }
 

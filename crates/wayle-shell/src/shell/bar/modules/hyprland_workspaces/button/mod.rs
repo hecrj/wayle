@@ -63,6 +63,7 @@ pub(crate) struct WorkspaceButtonInit {
     pub show_app_icons: bool,
     pub app_icons: Vec<AppIconInit>,
     pub urgent_addresses: HashSet<Address>,
+    pub show_empty_icon: bool,
     pub empty_icon: String,
     pub icon_gap_px: i32,
 }
@@ -95,6 +96,8 @@ pub(crate) struct WorkspaceButton {
     app_icon_inits: Vec<AppIconInit>,
     pub(super) app_icons: Vec<AppIcon>,
     initial_urgent_addrs: HashSet<Address>,
+    pub(super) show_empty_icon: bool,
+    pub(super) icons_present: bool,
     pub(super) empty_icon: String,
     pub(super) icon_gap_px: i32,
 }
@@ -169,7 +172,7 @@ impl FactoryComponent for WorkspaceButton {
                 gtk::Box {
                     add_css_class: WORKSPACE_ICONS_CSS,
                     #[watch]
-                    set_visible: self.show_app_icons,
+                    set_visible: self.show_icon_area(),
                     #[watch]
                     set_orientation: self.orientation(),
                     #[watch]
@@ -190,6 +193,7 @@ impl FactoryComponent for WorkspaceButton {
             init.active_indicator.css_class(),
             init.is_vertical,
         );
+        let icons_present = !init.app_icons.is_empty() || init.show_empty_icon;
 
         Self {
             address: init.address,
@@ -214,6 +218,8 @@ impl FactoryComponent for WorkspaceButton {
             app_icon_inits: init.app_icons,
             app_icons: Vec::new(),
             initial_urgent_addrs: init.urgent_addresses,
+            show_empty_icon: init.show_empty_icon,
+            icons_present,
             empty_icon: init.empty_icon,
             icon_gap_px: init.icon_gap_px,
         }
@@ -329,6 +335,7 @@ pub(crate) fn build_button_init(
         show_app_icons: config.app_icons_show.get(),
         app_icons,
         urgent_addresses,
+        show_empty_icon: config.app_icons_empty_show.get(),
         empty_icon: config.app_icons_empty.get(),
         icon_gap_px,
     }

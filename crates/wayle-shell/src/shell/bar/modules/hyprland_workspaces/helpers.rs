@@ -250,10 +250,11 @@ pub(crate) fn collect_button_css_classes<'a>(
 
 pub(crate) fn should_show_divider(
     show_app_icons: bool,
+    icons_present: bool,
     divider: &str,
     display_mode: DisplayMode,
 ) -> bool {
-    show_app_icons && !divider.is_empty() && display_mode != DisplayMode::None
+    show_app_icons && icons_present && !divider.is_empty() && display_mode != DisplayMode::None
 }
 
 pub(crate) fn compute_display_id(
@@ -657,27 +658,32 @@ mod tests {
 
         #[test]
         fn true_when_all_conditions_met() {
-            assert!(should_show_divider(true, "|", DisplayMode::Label));
+            assert!(should_show_divider(true, true, "|", DisplayMode::Label));
         }
 
         #[test]
         fn false_when_app_icons_disabled() {
-            assert!(!should_show_divider(false, "|", DisplayMode::Label));
+            assert!(!should_show_divider(false, true, "|", DisplayMode::Label));
+        }
+
+        #[test]
+        fn false_when_no_icons_present() {
+            assert!(!should_show_divider(true, false, "|", DisplayMode::Label));
         }
 
         #[test]
         fn false_when_divider_empty() {
-            assert!(!should_show_divider(true, "", DisplayMode::Label));
+            assert!(!should_show_divider(true, true, "", DisplayMode::Label));
         }
 
         #[test]
         fn false_when_display_mode_none() {
-            assert!(!should_show_divider(true, "|", DisplayMode::None));
+            assert!(!should_show_divider(true, true, "|", DisplayMode::None));
         }
 
         #[test]
         fn true_with_icon_mode() {
-            assert!(should_show_divider(true, "·", DisplayMode::Icon));
+            assert!(should_show_divider(true, true, "·", DisplayMode::Icon));
         }
     }
 

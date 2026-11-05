@@ -162,6 +162,7 @@ fn spawn_config_watchers(
     let app_icons_show = config.app_icons_show.clone();
     let app_icons_dedupe = config.app_icons_dedupe.clone();
     let app_icons_fallback = config.app_icons_fallback.clone();
+    let app_icons_empty_show = config.app_icons_empty_show.clone();
     let app_icons_empty = config.app_icons_empty.clone();
     let icon_gap = config.icon_gap.clone();
     let icon_size = config.icon_size.clone();
@@ -195,6 +196,7 @@ fn spawn_config_watchers(
             app_icons_show.watch(),
             app_icons_dedupe.watch(),
             app_icons_fallback.watch(),
+            app_icons_empty_show.watch(),
             app_icons_empty.watch(),
             icon_gap.watch(),
             icon_size.watch(),

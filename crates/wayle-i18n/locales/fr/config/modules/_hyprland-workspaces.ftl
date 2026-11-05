@@ -35,6 +35,9 @@ settings-modules-hyprland-workspaces-app-icons-dedupe = Dédupliquer les icônes
 settings-modules-hyprland-workspaces-app-icons-fallback = Icône de repli
     .description = Icône pour les applications non reconnues
 
+settings-modules-hyprland-workspaces-app-icons-empty-show = Afficher l'icône vide
+    .description = Afficher l'icône de substitution sur les espaces de travail vides
+
 settings-modules-hyprland-workspaces-app-icons-empty = Icône vide
     .description = Icône de substitution pour les espaces de travail vides
 

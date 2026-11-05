@@ -50,6 +50,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                         toggle(&module.app_icons_show),
                         toggle(&module.app_icons_dedupe),
                         text(&module.app_icons_fallback),
+                        toggle(&module.app_icons_empty_show),
                         text(&module.app_icons_empty),
                     ],
                 },

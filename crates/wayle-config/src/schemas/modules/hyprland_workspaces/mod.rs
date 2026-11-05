@@ -252,8 +252,9 @@ pub struct HyprlandWorkspacesConfig {
 
     /// Text separator between workspace identity and app icons.
     ///
-    /// Only shown when both `display-mode` is not `none` and `app-icons-show`
-    /// is enabled. Common values: `"|"`, `"·"`, `"-"`.
+    /// Only shown when `display-mode` is not `none`, `app-icons-show` is
+    /// enabled, and at least one icon is rendered (app icons or the empty
+    /// placeholder). Common values: `"|"`, `"·"`, `"-"`.
     #[serde(rename = "divider")]
     #[default(String::from(" "))]
     pub divider: ConfigProperty<String>,
@@ -278,6 +279,15 @@ pub struct HyprlandWorkspacesConfig {
     #[serde(rename = "app-icons-fallback")]
     #[default(String::from("ld-app-window-symbolic"))]
     pub app_icons_fallback: ConfigProperty<String>,
+
+    /// Show the placeholder icon for empty workspaces.
+    ///
+    /// Only applies when `app-icons-show` is enabled. When false, workspaces
+    /// with no windows show no icon at all, and the `divider` is omitted if
+    /// that leaves no icons to separate.
+    #[serde(rename = "app-icons-empty-show")]
+    #[default(true)]
+    pub app_icons_empty_show: ConfigProperty<bool>,
 
     /// Icon shown for empty workspaces when `app-icons-show` is enabled.
     ///

@@ -33,6 +33,7 @@ right = ["hyprland-workspaces"]
 | `app-icons-show` | bool | `false` | Show application icons for windows in each workspace. |
 | `app-icons-dedupe` | bool | `true` | Deduplicate application icons within a workspace. |
 | `app-icons-fallback` | string | `"ld-app-window-symbolic"` | Fallback icon for applications not matched by `app-icon-map`. |
+| `app-icons-empty-show` | bool | `true` | Show the placeholder icon for empty workspaces. |
 | `app-icons-empty` | string | `"tb-minus-symbolic"` | Icon shown for empty workspaces when `app-icons-show` is enabled. |
 | `icon-gap` | [`Spacing`](/config/types#spacing) | `0.3` | Gap between app icons within a workspace button. |
 | `workspace-padding` | [`Spacing`](/config/types#spacing) | `0.5` | Padding for workspace content along the bar direction. |
@@ -110,8 +111,9 @@ workspaces in `display-mode = "icon"`.
 
 ::: details More about `divider`
 
-Only shown when both `display-mode` is not `none` and `app-icons-show`
-is enabled. Common values: `"|"`, `"·"`, `"-"`.
+Only shown when `display-mode` is not `none`, `app-icons-show` is
+enabled, and at least one icon is rendered (app icons or the empty
+placeholder). Common values: `"|"`, `"·"`, `"-"`.
 
 :::
 
@@ -126,6 +128,14 @@ Icons are resolved via `app-icon-map` configuration.
 
 When true, shows only one icon per unique window class.
 When false, shows an icon for every window.
+
+:::
+
+::: details More about `app-icons-empty-show`
+
+Only applies when `app-icons-show` is enabled. When false, workspaces
+with no windows show no icon at all, and the `divider` is omitted if
+that leaves no icons to separate.
 
 :::
 
@@ -246,6 +256,7 @@ divider = " "
 app-icons-show = false
 app-icons-dedupe = true
 app-icons-fallback = "ld-app-window-symbolic"
+app-icons-empty-show = true
 app-icons-empty = "tb-minus-symbolic"
 icon-gap = 0.30000001192092896
 workspace-padding = 0.5

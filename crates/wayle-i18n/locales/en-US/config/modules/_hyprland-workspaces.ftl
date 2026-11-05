@@ -35,6 +35,9 @@ settings-modules-hyprland-workspaces-app-icons-dedupe = Deduplicate Icons
 settings-modules-hyprland-workspaces-app-icons-fallback = Fallback Icon
     .description = Icon for unrecognized applications
 
+settings-modules-hyprland-workspaces-app-icons-empty-show = Show Empty Icon
+    .description = Show the placeholder icon on empty workspaces
+
 settings-modules-hyprland-workspaces-app-icons-empty = Empty Icon
     .description = Placeholder icon for empty workspaces
 
