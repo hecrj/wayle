@@ -56,6 +56,9 @@ settings-modules-hyprland-workspaces-icon-size = Icon Size
 settings-modules-hyprland-workspaces-label-size = Label Size
     .description = Scale multiplier for workspace labels (0.25-3.0)
 
+settings-modules-hyprland-workspaces-line-height = Line Height
+    .description = Line box height for labels, as a multiple of the label font size (0.25-3.0); unset keeps the font's natural line height
+
 settings-modules-hyprland-workspaces-workspace-ignore = Ignore Workspaces
     .description = Glob patterns for workspace names or numbers to hide
 

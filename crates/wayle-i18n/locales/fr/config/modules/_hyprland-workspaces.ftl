@@ -56,6 +56,9 @@ settings-modules-hyprland-workspaces-icon-size = Taille des icônes
 settings-modules-hyprland-workspaces-label-size = Taille des libellés
     .description = Multiplicateur d'échelle pour les libellés d'espaces de travail (0.25-3.0)
 
+settings-modules-hyprland-workspaces-line-height = Hauteur de ligne
+    .description = Hauteur de la boîte de ligne des libellés, en multiple de la taille de police (0.25-3,0) ; non défini = hauteur naturelle de la police
+
 settings-modules-hyprland-workspaces-workspace-ignore = Ignorer les espaces de travail
     .description = Motifs glob pour les noms ou numéros d'espaces de travail à masquer
 

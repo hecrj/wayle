@@ -216,6 +216,50 @@ pub(crate) fn scale(property: &ConfigProperty<ScaleFactor>) -> SettingRowInit {
     }
 }
 
+/// Row with a numeric spin bound to an optional `ScaleFactor`.
+///
+/// `0` means unset, leaving the widget's natural value in place; any other
+/// value stores the scale factor.
+pub(crate) fn scale_opt(property: &ConfigProperty<Option<ScaleFactor>>) -> SettingRowInit {
+    let controller = NumberControl::builder()
+        .launch(NumberInit {
+            property: property.clone(),
+            range_min: 0.0,
+            range_max: ScaleFactor::MAX as f64,
+            step: 0.05,
+            digits: 2,
+            to_f64: |option| option.map_or(0.0, |scale| scale.value() as f64),
+            from_f64: |value| {
+                let clean = if value.is_finite() { value } else { 0.0 };
+                if clean <= 0.0 {
+                    return None;
+                }
+                Some(ScaleFactor::new(
+                    clean.clamp(ScaleFactor::MIN as f64, ScaleFactor::MAX as f64) as f32,
+                ))
+            },
+        })
+        .detach();
+
+    let widget = controller.widget().clone();
+
+    SettingRowInit {
+        i18n_key: property.i18n_key(),
+        handle: PropertyHandle::new(property, |option| {
+            option.map_or_else(
+                || t("settings-value-auto").to_string(),
+                |scale| format!("{:.2}x", scale.value()),
+            )
+        }),
+        control: widget.upcast(),
+        keepalive: Box::new(controller),
+        full_width: false,
+        dirty_badge: None,
+        behavior: RowBehavior::Setting,
+        unit: Some(t("settings-unit-scale")),
+    }
+}
+
 /// Row with a numeric spin for any newtype around a numeric value, using caller-supplied conversions and range.
 pub(crate) fn number_newtype<T>(
     property: &ConfigProperty<T>,

@@ -6,7 +6,7 @@ use crate::{
     editors::{
         color_value::color_value,
         enum_select::enum_select,
-        number::{number_u8, scale, spacing},
+        number::{number_u8, scale, scale_opt, spacing},
         text::text,
         toggle::toggle,
         toml_editor::toml_editor,
@@ -62,6 +62,7 @@ pub(crate) fn entry(config: &Config) -> LeafEntry {
                         spacing(&module.label_icon_gap),
                         scale(&module.icon_size),
                         scale(&module.label_size),
+                        scale_opt(&module.line_height),
                     ],
                 },
                 SectionSpec {

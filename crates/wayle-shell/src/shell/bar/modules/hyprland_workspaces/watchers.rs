@@ -167,6 +167,7 @@ fn spawn_config_watchers(
     let icon_gap = config.icon_gap.clone();
     let icon_size = config.icon_size.clone();
     let label_size = config.label_size.clone();
+    let line_height = config.line_height.clone();
     let workspace_padding = config.workspace_padding.clone();
     let label_icon_gap = config.label_icon_gap.clone();
     let workspace_ignore = config.workspace_ignore.clone();
@@ -202,6 +203,7 @@ fn spawn_config_watchers(
             icon_gap.watch(),
             icon_size.watch(),
             label_size.watch(),
+            line_height.watch(),
             workspace_padding.watch(),
             label_icon_gap.watch(),
             workspace_ignore.watch(),

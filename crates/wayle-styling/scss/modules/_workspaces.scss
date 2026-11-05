@@ -119,6 +119,10 @@
     font-family: var(--font-sans);
     font-size: calc(var(--ws-label-size-px) * 1px);
     font-weight: var(--weight-bold);
+
+    // Ignored while the variable is unset (invalid at computed-value time),
+    // keeping the font's natural line height.
+    line-height: calc(var(--ws-line-height-px) * 1px);
 }
 
 .workspace-custom-icon {
@@ -137,5 +141,6 @@
     font-family: var(--font-sans);
     font-size: calc(var(--ws-label-size-px) * 1px);
     font-weight: var(--weight-bold);
+    line-height: calc(var(--ws-line-height-px) * 1px);
 }
 

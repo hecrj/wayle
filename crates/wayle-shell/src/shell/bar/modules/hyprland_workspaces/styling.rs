@@ -37,6 +37,12 @@ pub(super) fn apply_styling(
 
     let icon_size_px = rem_to_px_rounded(ICON_BASE_REM * icon_scale, bar_scale);
     let label_size_px = rem_to_px_rounded(LABEL_BASE_REM * label_scale, bar_scale);
+    let line_height_px = ws_config.line_height.get().as_ref().map(|line_height| {
+        rem_to_px_rounded(
+            LABEL_BASE_REM * label_scale * line_height.value(),
+            bar_scale,
+        )
+    });
     let workspace_padding_px =
         rem_to_px_rounded(ws_config.workspace_padding.get().value(), bar_scale);
 
@@ -60,6 +66,12 @@ pub(super) fn apply_styling(
             --ws-margin-horizontal-px: {margin_horizontal_px}; \
         }}"
     );
+
+    if let Some(line_height_px) = line_height_px {
+        css.push_str(&format!(
+            " .workspaces {{ --ws-line-height-px: {line_height_px}; }}"
+        ));
+    }
 
     for (position, (_, style)) in ws_config.workspace_map.get().iter().enumerate() {
         let Some(color) = style.color.as_ref() else {

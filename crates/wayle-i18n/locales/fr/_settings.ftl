@@ -25,6 +25,7 @@ settings-layout-search = Rechercher des modules…
 settings-layout-count = { $count } dispositions
 settings-font-search = Rechercher des polices…
 settings-unit-scale = échelle
+settings-value-auto = auto
 settings-wallpaper-monitor-label = Moniteur
 settings-wallpaper-monitor-placeholder = DP-1
 settings-wallpaper-path-label = Fond d'écran

@@ -40,6 +40,7 @@ right = ["hyprland-workspaces"]
 | `label-icon-gap` | [`Spacing`](/config/types#spacing) | `0` | Spacing between the workspace identity and the app icons. |
 | `icon-size` | [`ScaleFactor`](/config/types#scale-factor) | `1` | Scale multiplier for workspace icons. |
 | `label-size` | [`ScaleFactor`](/config/types#scale-factor) | `1` | Scale multiplier for workspace labels and dividers. |
+| `line-height` | [`ScaleFactor`](/config/types#scale-factor) or null | `null` | Line box height for workspace labels and dividers. |
 | `workspace-ignore` | array of string | `[]` | Workspaces to hide from the display. |
 | `active-indicator` | [`ActiveIndicator`](/config/types#active-indicator) | `"background"` | Visual indicator for the active workspace. |
 | `active-color` | [`ColorValue`](/config/types#color-value) | `"accent"` | Color for the active (focused) workspace. |
@@ -178,6 +179,15 @@ Range: 0.25-3.0.
 
 Applies to workspace number/name labels and the divider text.
 Range: 0.25-3.0.
+
+:::
+
+::: details More about `line-height`
+
+Multiplier of the label font size; `1.0` makes the line box exactly
+the font size. Values below the font's natural ratio (~1.25 for
+Inter) make the buttons shorter than their natural line height. When
+unset, the font's natural line height is used. Range: 0.25-3.0.
 
 :::
 

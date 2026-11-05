@@ -25,6 +25,7 @@ settings-layout-search = Search modules...
 settings-layout-count = { $count } layouts
 settings-font-search = Search fonts...
 settings-unit-scale = scale
+settings-value-auto = auto
 settings-wallpaper-monitor-label = Monitor
 settings-wallpaper-monitor-placeholder = DP-1
 settings-wallpaper-path-label = Wallpaper

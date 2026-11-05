@@ -336,6 +336,16 @@ pub struct HyprlandWorkspacesConfig {
     #[default(ScaleFactor::default())]
     pub label_size: ConfigProperty<ScaleFactor>,
 
+    /// Line box height for workspace labels and dividers.
+    ///
+    /// Multiplier of the label font size; `1.0` makes the line box exactly
+    /// the font size. Values below the font's natural ratio (~1.25 for
+    /// Inter) make the buttons shorter than their natural line height. When
+    /// unset, the font's natural line height is used. Range: 0.25-3.0.
+    #[serde(rename = "line-height")]
+    #[default(None)]
+    pub line_height: ConfigProperty<Option<ScaleFactor>>,
+
     /// Workspaces to hide from the display.
     ///
     /// Glob patterns matching a workspace's name or number. Special workspaces
