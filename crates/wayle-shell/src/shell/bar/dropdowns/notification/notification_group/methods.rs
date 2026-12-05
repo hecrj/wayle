@@ -8,6 +8,18 @@ use crate::shell::notification_popup::helpers::{ResolvedIcon, resolve_icon};
 
 const MAX_VISIBLE_ITEMS: usize = 3;
 
+/// Returns true when two lists reference the same values in the same order.
+///
+/// A replaced notification reuses its ID but arrives as a new notification
+/// object, so comparisons must use identity rather than ID equality.
+fn arcs_match<T>(left: &[Arc<T>], right: &[Arc<T>]) -> bool {
+    left.len() == right.len()
+        && left
+            .iter()
+            .zip(right.iter())
+            .all(|(l, r)| Arc::ptr_eq(l, r))
+}
+
 impl NotificationGroup {
     pub(super) fn reconcile_items(&mut self, notifications: Vec<Arc<Notification>>) {
         self.update_metadata(&notifications);
@@ -96,13 +108,11 @@ impl NotificationGroup {
     }
 
     fn rebuild_items_if_changed(&mut self, visible: &[Arc<Notification>]) {
-        let old_ids: Vec<u32> = (0..self.items.len())
-            .filter_map(|idx| self.items.get(idx).map(|item| item.notification.id))
+        let old_notifications: Vec<Arc<Notification>> = (0..self.items.len())
+            .filter_map(|idx| self.items.get(idx).map(|item| item.notification.clone()))
             .collect();
 
-        let new_ids: Vec<u32> = visible.iter().map(|notification| notification.id).collect();
-
-        if old_ids == new_ids {
+        if arcs_match(&old_notifications, visible) {
             return;
         }
 
@@ -137,5 +147,47 @@ fn build_item_init(
     NotificationItemInit {
         notification: notification.clone(),
         resolved_icon,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn arcs_match_true_for_identical_lists() {
+        let item = Arc::new("same".to_owned());
+        let left = vec![item.clone(), Arc::new("other".to_owned())];
+        let right = vec![item.clone(), left[1].clone()];
+
+        assert!(arcs_match(&left, &right));
+    }
+
+    #[test]
+    fn arcs_match_false_for_replaced_item() {
+        // A replaced notification reuses its ID but arrives as a fresh object.
+        let left = vec![Arc::new("old".to_owned())];
+        let right = vec![Arc::new("new".to_owned())];
+
+        assert!(!arcs_match(&left, &right));
+    }
+
+    #[test]
+    fn arcs_match_false_for_different_lengths() {
+        let item = Arc::new("item".to_owned());
+        let left = vec![item.clone(), item.clone()];
+        let right = vec![item];
+
+        assert!(!arcs_match(&left, &right));
+    }
+
+    #[test]
+    fn arcs_match_false_for_reordered_items() {
+        let first = Arc::new("first".to_owned());
+        let second = Arc::new("second".to_owned());
+        let left = vec![first.clone(), second.clone()];
+        let right = vec![second.clone(), first.clone()];
+
+        assert!(!arcs_match(&left, &right));
     }
 }

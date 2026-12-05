@@ -44,9 +44,10 @@ impl NotificationPopupHost {
     fn remove_stale_cards(&mut self, active_popups: &[Arc<Notification>]) {
         let container = &self.card_container;
         self.cards.retain(|(stored_notif, controller)| {
-            let still_active = active_popups
-                .iter()
-                .any(|popup| popup.id == stored_notif.id);
+            // A replaced notification reuses its ID but arrives as a new
+            // `Arc<Notification>` with fresh content: treat the old card
+            // as stale so it is rebuilt with the new content.
+            let still_active = active_popups.iter().any(|popup| Arc::ptr_eq(popup, stored_notif));
 
             if !still_active {
                 container.remove(controller.widget());
